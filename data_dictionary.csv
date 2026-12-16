@@ -1,0 +1,33 @@
+file,column,meaning,type,unit,allowed_range,missing_code
+data_clean.csv,flight_id,unique flight record,text,–,F000001–F011918,none
+data_clean.csv,flight_date,date of flight,date,YYYY-MM-DD,2026-06-01 – 2026-08-31,none
+data_clean.csv,aircraft_id,anonymous aircraft code,categorical,–,AC01–AC28,none
+data_clean.csv,aircraft_type,aircraft model,categorical,–,"A320neo, A320ceo",none
+data_clean.csv,origin / destination,airport,categorical,IATA code,15 airports,none
+data_clean.csv,route_type,domestic or international,categorical,–,"domestic, international",none
+data_clean.csv,leg_of_day,order of the flight in the aircraft's day,numeric,count,1–6,none
+data_clean.csv,sched_dep_time,scheduled departure,time,"HH:MM, Almaty time",00:00–23:59 (first flight 05:30–08:00),none
+data_clean.csv,sched_ground_min,scheduled time on ground before this flight,numeric,minutes,35–75,empty = first leg (no inbound)
+data_clean.csv,block_time_min,scheduled flight time,numeric,minutes,70–280,none
+data_clean.csv,primary_cause,own cause of delay,categorical,–,"none, ground_handling, technical, atc_weather, crew, airport, passenger",none
+data_clean.csv,primary_delay_min,delay caused by this flight itself,numeric,minutes,0–650,none
+data_clean.csv,reactionary_delay_min,delay carried over from the inbound flight,numeric,minutes,0–650,none
+data_clean.csv,dep_delay_min,departure delay vs schedule (H0 #1),numeric,minutes,−60 – 1440,rows dropped (1.5%)
+data_clean.csv,arr_delay_min,arrival delay vs schedule,numeric,minutes,−60 – 1440,none
+data_clean.csv,load_factor,share of seats sold,numeric,share,0.45–1.00,none
+data_clean.csv,passengers,passengers on board,numeric,persons,85–188,none
+data_clean.csv,delayed_15,"TARGET: arrived >15 min late (H0 #2, #3)",binary,0/1,"0, 1",none
+data_clean.csv,turn_group,scheduled ground time group,categorical,–,"tight ≤40, medium 45–50, comfortable ≥55, first leg",none
+data_clean.csv,leg_group,"leg 1, leg 2–3, leg 4+",categorical,–,3 groups,none
+data_clean.csv,month,month of flight,numeric,month,6–8,none
+data_real_flightstats.csv,flight_no,FlyArystan flight number,text,–,AYN7051–AYN7366,none
+data_real_flightstats.csv,origin / destination,airport,categorical,IATA code,"ALA, NQZ, CIT, URA, KSN, KGF, UKK, SCO, KZO",none
+data_real_flightstats.csv,period_start / period_end,window of the FlightStats record,date,YYYY-MM-DD,2026-09-01 – 2026-11-30,none
+data_real_flightstats.csv,flights_observed,flights in the window,numeric,count,1–100,none
+data_real_flightstats.csv,on_time,arrived <15 min late,numeric,count,0–flights_observed,none
+data_real_flightstats.csv,late_15_29 / very_late_30_44 / excessive_45plus,arrived 15–29 / 30–44 / 45+ min late,numeric,count,0–flights_observed,none
+data_real_flightstats.csv,cancelled / diverted,cancelled or diverted flights,numeric,count,0–flights_observed,none
+data_real_flightstats.csv,avg_delay_min / sd_delay_min / max_delay_min,arrival delay statistics as reported by FlightStats,numeric,minutes,0–1440,none
+data_real_flightstats.csv,source_url / accessed,page and date of copy,text / date,–,flightstats.com; 2026-12-16,none
+data_real_flightstats.csv,pair_role,"outbound_from_hub, return_to_hub or unpaired",categorical,–,3 values,none
+data_real_flightstats.csv,pair_id,route pair (P + outbound number),text,–,P7051…P7365,empty = unpaired
